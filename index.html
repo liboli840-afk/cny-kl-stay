@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>2027 过年吉隆坡度假屋 · 能烧烤</title>
+<style>
+  :root {
+    --bg: #faf7f2; --card: #ffffff; --ink: #1f1d1a; --muted: #6f6a62; --line: #e9e3d9;
+    --red: #c8372d; --red-soft: #fbe9e6; --green: #2f7d5b; --green-soft: #e5f3ec; --gold: #b7862b;
+  }
+  * { box-sizing: border-box; }
+  body { margin: 0; background: var(--bg); color: var(--ink);
+    font: 15px/1.6 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif; }
+  .wrap { max-width: 920px; margin: 0 auto; padding: 0 16px 48px; }
+  header { padding: 36px 0 20px; }
+  .tag { display: inline-block; font-size: 12px; color: var(--red); background: var(--red-soft);
+    padding: 2px 10px; border-radius: 99px; margin-bottom: 10px; }
+  h1 { font-size: 28px; line-height: 1.3; margin: 0 0 8px; }
+  .lead { color: var(--muted); margin: 0; }
+  .facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 10px; margin: 20px 0 8px; }
+  .fact { background: var(--card); border: 1px solid var(--line); border-radius: 12px; padding: 12px 14px; }
+  .fact b { display: block; font-size: 17px; }
+  .fact span { color: var(--muted); font-size: 13px; }
+
+  .controls { position: sticky; top: 0; z-index: 2; background: var(--bg); padding: 12px 0;
+    display: flex; flex-wrap: wrap; gap: 8px; align-items: center; border-bottom: 1px solid var(--line); }
+  .chip { border: 1px solid var(--line); background: var(--card); color: var(--ink); border-radius: 99px;
+    padding: 6px 14px; font-size: 14px; cursor: pointer; }
+  .chip[aria-pressed="true"] { background: var(--ink); color: #fff; border-color: var(--ink); }
+  .controls select { margin-left: auto; border: 1px solid var(--line); border-radius: 8px; padding: 6px 8px;
+    background: var(--card); font-size: 14px; }
+
+  .list { display: grid; gap: 14px; margin-top: 16px; }
+  .card { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 16px 18px;
+    display: grid; grid-template-columns: 1fr auto; gap: 6px 16px; }
+  .card.pick { border-color: var(--gold); box-shadow: 0 0 0 1px var(--gold) inset; }
+  .card h3 { margin: 0; font-size: 17px; }
+  .meta { color: var(--muted); font-size: 13px; }
+  .badges { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+  .badge { font-size: 12px; padding: 1px 8px; border-radius: 6px; background: #f2eee7; color: #514c44; }
+  .badge.good { background: var(--green-soft); color: var(--green); }
+  .badge.warn { background: var(--red-soft); color: var(--red); }
+  .badge.star { background: #f8efd9; color: var(--gold); font-weight: 600; }
+  .price { text-align: right; grid-row: 1 / span 2; grid-column: 2; }
+  .price b { font-size: 22px; display: block; }
+  .price span { color: var(--muted); font-size: 12px; display: block; }
+  .price s { color: var(--muted); font-size: 12px; }
+  .note { grid-column: 1 / -1; font-size: 14px; color: #3d3a35; margin-top: 4px; }
+  .card a.go { grid-column: 1 / -1; justify-self: start; margin-top: 6px; color: var(--red); font-weight: 600;
+    text-decoration: none; font-size: 14px; }
+  .card a.go:hover { text-decoration: underline; }
+
+  section.tips { margin-top: 36px; }
+  section.tips h2 { font-size: 20px; margin: 0 0 12px; }
+  .tips ol { margin: 0; padding-left: 20px; }
+  .tips li { margin-bottom: 8px; }
+  .gone { margin-top: 18px; font-size: 14px; color: var(--muted); }
+  footer { margin-top: 36px; font-size: 12px; color: var(--muted); border-top: 1px solid var(--line); padding-top: 14px; }
+  @media (max-width: 560px) {
+    h1 { font-size: 23px; }
+    .card { grid-template-columns: 1fr; }
+    .price { grid-row: auto; grid-column: 1; text-align: left; display: flex; gap: 10px; align-items: baseline; }
+    .price b { display: inline; }
+    .controls select { margin-left: 0; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header>
+    <span class="tag">🧧 2027 春节 · 吉隆坡</span>
+    <h1>能在院子里烧烤的度假屋</h1>
+    <p class="lead">3 位大人 + 1 位 4–5 岁小孩 · 除夕到初三（2 月 5 日入住，8 日退房，共 3 晚）</p>
+    <div class="facts">
+      <div class="fact"><b>RM 975 – 4,697</b><span>3 晚总价，含所有附加费</span></div>
+      <div class="fact"><b>约 RM 490 / 晚</b><span>最便宜的整栋排屋</span></div>
+      <div class="fact"><b>1 月 31 日前</b><span>大多可免费取消</span></div>
+    </div>
+  </header>
+
+  <div class="controls" role="toolbar" aria-label="筛选">
+    <button class="chip" data-area="all" aria-pressed="true">全部</button>
+    <button class="chip" data-area="city" aria-pressed="false">近市区 · 排屋/独栋</button>
+    <button class="chip" data-area="hill" aria-pressed="false">Janda Baik · 山林</button>
+    <select id="sort" aria-label="排序">
+      <option value="rec">推荐顺序</option>
+      <option value="price">价格从低到高</option>
+      <option value="rating">评分从高到低</option>
+    </select>
+  </div>
+
+  <div class="list" id="list"></div>
+
+  <p class="gone">已订满：Bali Cheras Homestay（蕉赖）、Private Family Retreat 4 房带迷你高尔夫（PJ）。</p>
+
+  <section class="tips">
+    <h2>订房前问房东这 5 件事</h2>
+    <ol>
+      <li><b>烧烤炉、炭、夹子包不包</b>，要不要另外收费（有的要另付 RM 300 清洁费，还得自带炉子）。</li>
+      <li><b>烧烤区有没有遮雨棚</b>，2 月傍晚还是可能下阵雨。</li>
+      <li><b>泳池和溪边有没有围栏</b>，小孩要全程有大人看着，Janda Baik 尤其别让孩子一个人去溪边。</li>
+      <li><b>押金和最少入住晚数</b>，过年期间常见 RM 300 左右押金。</li>
+      <li><b>小区对明火和噪音有没有规定</b>，门禁社区晚上 10 点后通常要安静。</li>
+    </ol>
+    <h2 style="margin-top:24px">小提示</h2>
+    <ol>
+      <li>不要订公寓（condo），公寓烧烤区是整栋楼共用的，要预约，过年还不一定开放。</li>
+      <li>排屋优先选<b>角头间（corner lot）</b>，旁边空地大，烟也不容易飘到邻居家。</li>
+      <li>初一、初二很多店休息，烧烤食材和炭提前在 AEON 或 Jaya Grocer 买好。</li>
+    </ol>
+  </section>
+
+  <footer>
+    价格是 2026 年 12 月 16 日在 Airbnb 上按上述日期和人数查到的总价（已含清洁费和服务费），之后可能变动，订房前以 Airbnb 页面为准。
+  </footer>
+</div>
+
+<script>
+const STAYS = [
+  { name: "带烧烤架的 Cheerful 27 Home", area: "city", place: "蕉赖 Cheras", type: "排屋 · 3 房 2.5 卫",
+    total: 1470, was: 1614, rating: 4.63, reviews: 30, rec: 1, pick: "最便宜",
+    note: "名字就写明带烧烤架，3 房对 4 个人正好。评分稍低，订前看看差评说了什么。",
+    tags: ["烧烤架", "去市区方便"], url: "https://www.airbnb.com/rooms/737427234202520399" },
+  { name: "Berry Semi-D Landed House（Muji 风格）", area: "city", place: "无拉港 Balakong（蕉赖旁）", type: "半独立式 · 5 房 3 卫",
+    total: 1817, rating: 4.94, reviews: 167, rec: 2, pick: "最稳",
+    note: "评价多、分数高。半独立式院子比排屋大，烤起来宽敞。5 房偏大，但只比 Cheerful 27 贵 RM 350 左右。",
+    tags: ["烧烤架", "院子大"], url: "https://www.airbnb.com/rooms/1040183130931443701" },
+  { name: "蕉赖的民宿（整栋）", area: "city", place: "蕉赖 Cheras", type: "整栋住宅 · 4 房 4 卫",
+    total: 1893, rating: 4.88, reviews: 111, rec: 3,
+    note: "超赞房东，每个房间都有卫生间，住着方便。",
+    tags: ["烧烤架", "超赞房东"], url: "https://www.airbnb.com/rooms/687348585762546969" },
+  { name: "Pondok Airis Janda Baik", area: "hill", place: "Janda Baik（离吉隆坡约 45 分钟）", type: "乡村小屋 · 2 房 3 卫",
+    total: 1700, rating: 4.89, reviews: 18, rec: 4, pick: "山林首选",
+    note: "山里的雨林度假感，2 房大小正合适，价格和市区排屋差不多。",
+    tags: ["烧烤架", "度假感"], url: "https://www.airbnb.com/rooms/726614075226228253" },
+  { name: "The Last Resort, Janda Baik", area: "hill", place: "Janda Baik", type: "整栋 · 3 房 3 卫",
+    total: 1800, rating: 4.86, reviews: 7, rec: 5,
+    note: "3 房 3 卫，空间宽裕。评价只有 7 条，订前多看照片和房规。",
+    tags: ["烧烤架", "评价较少"], url: "https://www.airbnb.com/rooms/1751373400548141107" },
+  { name: "Kantan Cabin Janda Baik", area: "hill", place: "Janda Baik", type: "小木屋 · 1 房 3 床",
+    total: 975, rating: 4.68, reviews: 22, rec: 6,
+    note: "最省钱的选择，但只有 1 间卧室，4 个人会比较挤。",
+    tags: ["烧烤架", "空间小"], url: "https://www.airbnb.com/rooms/1137546141339547309" },
+  { name: "河滨帐篷别墅 4（Kanopi Kalong）", area: "hill", place: "Ulu Yam", type: "豪华帐篷 · 1 房 3 床",
+    total: 2007, rating: 5.0, reviews: 21, rec: 7,
+    note: "河边露营风，小孩会很兴奋。1 间房，适合想体验一下的。",
+    tags: ["烧烤架", "露营体验"], url: "https://www.airbnb.com/rooms/1597117593111500256" },
+  { name: "Charis Janda Baik 别墅 2", area: "hill", place: "Janda Baik", type: "河畔别墅 · 3 房 3 卫 · 私人泳池",
+    total: 4697, rating: 4.88, reviews: 182, rec: 8,
+    note: "带私人泳池、靠河，评价很多。贵，适合预算宽裕时考虑。",
+    tags: ["烧烤架", "私人泳池", "偏贵"], url: "https://www.airbnb.com/rooms/41190907" },
+  { name: "吉隆坡平房（卡拉 OK + 烧烤）", area: "city", place: "吉隆坡，离 TRX 9 公里", type: "独栋平房 · 4 房",
+    total: 3096, was: 3719, rating: 4.92, reviews: 25, rec: 9,
+    note: "能住 16 人，对 4 个人太大太贵，不推荐。",
+    tags: ["烧烤架", "卡拉OK", "偏贵"], url: "https://www.airbnb.com/rooms/1320759992936135039" },
+];
+
+const NIGHTS = 3;
+const fmt = n => "RM " + n.toLocaleString("en-MY");
+const tagClass = t => /偏贵|空间小|评价较少/.test(t) ? "warn" : /烧烤|超赞|私人泳池/.test(t) ? "good" : "";
+
+let area = "all", sort = "rec";
+
+function render() {
+  const rows = STAYS.filter(s => area === "all" || s.area === area)
+    .sort((a, b) => sort === "price" ? a.total - b.total : sort === "rating" ? b.rating - a.rating : a.rec - b.rec);
+  document.getElementById("list").innerHTML = rows.map(s => `
+    <article class="card${s.pick ? " pick" : ""}">
+      <div>
+        <h3>${s.name}</h3>
+        <div class="meta">${s.place} · ${s.type} · ⭐ ${s.rating.toFixed(2)}（${s.reviews} 条评价）</div>
+        <div class="badges">
+          ${s.pick ? `<span class="badge star">★ ${s.pick}</span>` : ""}
+          ${s.tags.map(t => `<span class="badge ${tagClass(t)}">${t}</span>`).join("")}
+        </div>
+      </div>
+      <div class="price">
+        <b>${fmt(s.total)}</b>
+        <span>3 晚总价${s.was ? ` · <s>${fmt(s.was)}</s>` : ""}</span>
+        <span>约 ${fmt(Math.round(s.total / NIGHTS))} / 晚</span>
+      </div>
+      <p class="note">${s.note}</p>
+      <a class="go" href="${s.url}" target="_blank" rel="noopener">在 Airbnb 查看 →</a>
+    </article>`).join("");
+}
+
+document.querySelectorAll(".chip").forEach(btn => btn.addEventListener("click", () => {
+  area = btn.dataset.area;
+  document.querySelectorAll(".chip").forEach(b => b.setAttribute("aria-pressed", String(b === btn)));
+  render();
+}));
+document.getElementById("sort").addEventListener("change", e => { sort = e.target.value; render(); });
+render();
+</script>
+</body>
+</html>
